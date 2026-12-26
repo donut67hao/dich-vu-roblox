@@ -3,107 +3,310 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16a34a">
 <title>Dịch Vụ Roblox</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090817;color:white;font-family:Arial}
-header{padding:20px;background:#15112b;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;color:#b99aff;font-size:20px}
-nav a{color:white;text-decoration:none;margin:5px}
-.hero{text-align:center;padding:75px 15px;background:linear-gradient(140deg,#462080,#15112b)}
-h1{font-size:38px}
-.hero p{color:#d5c6ff;line-height:1.7}
-button{background:#8755ed;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
-section{padding:35px 18px}
-h2{text-align:center;color:#c5a7ff}
-.search{width:100%;padding:14px;background:#17142c;color:white;border:1px solid #7551ae;border-radius:9px;margin:15px 0}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#19152f;border:1px solid #49336c;border-radius:13px;padding:14px}
-.emoji{font-size:38px}
-.card p{color:#bbb;font-size:13px}
-.price{color:#c4a3ff;font-weight:bold;margin:12px 0}
-.cart{position:fixed;bottom:15px;right:15px;z-index:5}
-#panel{display:none;position:fixed;z-index:6;bottom:75px;right:12px;left:12px;background:#211a3b;padding:20px;border-radius:15px;border:1px solid #a78bfa}
-footer{text-align:center;background:#15112b;padding:30px;color:#bbb}
-@media(max-width:350px){.products{grid-template-columns:1fr}}
+body{
+ margin:0;background:#f1f7f4;color:#263445;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+a{text-decoration:none;color:inherit}
+.top{
+ background:#16a34a;color:white;text-align:center;
+ padding:11px;font-size:13px;font-weight:bold
+}
+header{
+ position:sticky;top:0;z-index:10;background:white;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:16px 14px;box-shadow:0 2px 10px #00000008
+}
+.logo{font-size:19px;font-weight:900;color:#159b4b}
+.menu{font-size:23px;border:0;background:none}
+.hero{
+ margin:18px 14px;padding:35px 18px;border-radius:24px;
+ color:white;text-align:center;
+ background:linear-gradient(130deg,#064e35,#16a34a,#36ce76)
+}
+.hero .symbol{font-size:55px}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{line-height:1.6;font-size:14px}
+.btn{
+ display:inline-block;background:white;color:#159b4a;
+ padding:13px 22px;border:0;border-radius:25px;
+ font-weight:bold;margin-top:10px
+}
+.section{margin:28px 14px}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:17px
+}
+.heading h2{font-size:18px;color:#42536a}
+.heading span{font-size:13px;color:#16a34a}
+.search{
+ width:100%;padding:15px;border-radius:25px;
+ border:1px solid #dce9e0;background:white;
+ font-size:15px;margin-bottom:18px
+}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:13px
+}
+.card{
+ background:white;border-radius:19px;overflow:hidden;
+ border:1px solid #e1e9e5;
+ box-shadow:0 3px 12px #00000006
+}
+.product-image{
+ width:100%;height:145px;object-fit:cover;
+ display:block;background:linear-gradient(135deg,#063b67,#9a36c7)
+}
+.cardbody{padding:12px}
+.card h3{font-size:14px;line-height:1.4;margin:3px 0 8px}
+.desc{font-size:12px;color:#778494;line-height:1.5;min-height:36px}
+.price{color:#16a34a;font-size:19px;font-weight:900;margin:12px 0}
+.buy{
+ width:100%;padding:11px;border:0;border-radius:22px;
+ background:#16a34a;color:white;font-weight:bold;
+ font-size:12px
+}
+.promo{
+ border-radius:21px;padding:22px;color:white;
+ background:linear-gradient(110deg,#ed263b,#ff7900)
+}
+.promo h2{font-size:23px}
+.features{
+ background:white;border-radius:18px;padding:18px;
+ line-height:2.2;font-size:14px
+}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;display:flex;justify-content:space-around;
+ padding:10px 4px;box-shadow:0 -3px 15px #0001;z-index:15
+}
+.bottom a{text-align:center;color:#718096;font-size:12px}
+.bottom b{display:block;font-size:23px;margin-bottom:4px}
+.bottom .active{color:#16a34a}
+#cart{
+ display:none;position:fixed;z-index:30;
+ bottom:75px;left:12px;right:12px;
+ background:white;padding:20px;border-radius:20px;
+ box-shadow:0 0 0 100vmax #0007;
+ max-height:75vh;overflow:auto
+}
+.cart-row{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:10px 0;border-bottom:1px solid #eee;
+ font-size:13px
+}
+.remove{color:#e33;border:0;background:none}
+.close{padding:10px;border:0;border-radius:12px}
+footer{
+ background:white;text-align:center;padding:28px 15px;
+ color:#788494;font-size:13px
+}
+@media(min-width:650px){
+ .products{grid-template-columns:repeat(4,1fr)}
+ .hero{padding:60px}
+ main{max-width:1000px;margin:auto}
+}
 </style>
 </head>
+
 <body>
+
+<div class="top">
+✨ DỊCH VỤ ROBLOX - BLOX FRUITS STORE ✨
+</div>
+
 <header>
-<div class="logo">🎮 DỊCH VỤ ROBLOX</div>
-<div>PREMIUM STORE</div>
+ <div class="logo">🎮 DỊCH VỤ ROBLOX</div>
+ <button class="menu" onclick="toggleCart()">🛒</button>
 </header>
 
-<div class="hero">
-<h1>ROBLOX PREMIUM</h1>
-<p>Khám phá thế giới sáng tạo Roblox.<br>
-Dịch vụ thiết kế và phát triển game chuyên nghiệp.</p>
-<a href="#shop"><button>KHÁM PHÁ NGAY</button></a>
-</div>
+<main id="home">
 
-<section id="shop">
-<h2>✦ CỬA HÀNG DỊCH VỤ ✦</h2>
-<input class="search" id="search" placeholder="🔎 Tìm dịch vụ..." oninput="render()">
-<div class="products" id="products"></div>
+<section class="hero">
+ <div class="symbol">🏴‍☠️🍎</div>
+ <h1>BLOX FRUITS SHOP</h1>
+ <p>
+ Khám phá các gói sản phẩm Blox Fruits.
+ <br>Thiết kế đẹp - Giá rõ ràng - Hỗ trợ tận tình.
+ </p>
+ <a href="#products"><button class="btn">KHÁM PHÁ NGAY →</button></a>
 </section>
 
-<div id="panel">
-<h3>🛒 Giỏ hàng</h3>
-<div id="items"></div>
-<p>Tổng tiền: <b id="total">0đ</b></p>
-<button onclick="order()">Đặt hàng</button>
-<button onclick="toggle()">Đóng</button>
+<section class="section">
+ <div class="heading">
+  <h2>🏆 SẢN PHẨM NỔI BẬT</h2>
+  <span>Blox Fruits</span>
+ </div>
+ <div class="promo">
+  <div style="font-size:35px">⚡</div>
+  <h2>FLASH SALE</h2>
+  <p>Khám phá 4 gói túi mù Blox Fruits.</p>
+  <a href="#products"><button class="btn">XEM NGAY →</button></a>
+ </div>
+</section>
+
+<section class="section" id="products">
+ <div class="heading">
+  <h2>🍎 DANH MỤC TÚI MÙ</h2>
+  <span>4 sản phẩm →</span>
+ </div>
+
+ <input class="search" id="search"
+ placeholder="🔎 Tìm túi mù..."
+ oninput="render()">
+
+ <div class="products" id="product-list"></div>
+</section>
+
+<section class="section">
+ <div class="heading">
+  <h2>💎 TẠI SAO CHỌN SHOP?</h2>
+ </div>
+ <div class="features">
+  ✅ Giá sản phẩm công khai<br>
+  ✅ Thông tin gói rõ ràng<br>
+  ✅ Hỗ trợ khách hàng<br>
+  ✅ Giao diện mua hàng dễ sử dụng<br>
+  ✅ Bảo vệ thông tin khách hàng
+ </div>
+</section>
+
+</main>
+
+<div id="cart">
+ <h3>🛒 GIỎ HÀNG</h3>
+ <div id="cart-items"></div>
+ <hr>
+ <p>Tổng tiền: <b id="total">0đ</b></p>
+ <button class="buy" onclick="order()">GỬI YÊU CẦU ĐẶT HÀNG</button>
+ <button class="close" onclick="toggleCart()">Đóng</button>
 </div>
 
-<button class="cart" onclick="toggle()">🛒 Giỏ hàng (<span id="count">0</span>)</button>
+<div class="bottom">
+ <a class="active" href="#home"><b>⌂</b>Trang chủ</a>
+ <a href="#products"><b>⌕</b>Tìm kiếm</a>
+ <a href="#" onclick="toggleCart();return false"><b>🛒</b>Giỏ hàng</a>
+ <a href="#contact"><b>♙</b>Liên hệ</a>
+</div>
 
-<footer>
-<h3>DỊCH VỤ ROBLOX</h3>
-<p>Cảm ơn bạn đã ghé thăm cửa hàng!</p>
-<p>Liên hệ: [Thêm thông tin liên hệ]</p>
-<small>© 2026 Dịch Vụ Roblox</small>
+<footer id="contact">
+ <h3 style="color:#16a34a">DỊCH VỤ ROBLOX</h3>
+ <p>Shop Blox Fruits - Đồng hành cùng bạn.</p>
+ <p>Liên hệ: [Điền thông tin liên hệ]</p>
+ <p>© 2026 Dịch Vụ Roblox</p>
 </footer>
 
 <script>
 const data=[
-{id:1,name:"Thiết kế Avatar",price:30000,emoji:"👤",desc:"Thiết kế avatar theo yêu cầu."},
-{id:2,name:"Thiết kế Thumbnail",price:50000,emoji:"🎨",desc:"Ảnh bìa game độc đáo."},
-{id:3,name:"Thiết kế Map",price:100000,emoji:"🏗️",desc:"Xây dựng bản đồ Roblox."},
-{id:4,name:"Lập trình Game",price:80000,emoji:"💻",desc:"Hỗ trợ Roblox Studio."},
-{id:5,name:"Thiết kế Logo",price:40000,emoji:"✨",desc:"Logo game chuyên nghiệp."},
-{id:6,name:"Tư vấn Game",price:20000,emoji:"🎮",desc:"Tư vấn phát triển game."}
+ {
+  id:1,
+  name:"TÚI MÙ BLOX FRUITS 19K",
+  price:19000,
+  image:"images/blox19.jpg",
+  desc:"Gói cơ bản. Nội dung cụ thể được công khai trước khi mua."
+ },
+ {
+  id:2,
+  name:"TÚI MÙ BLOX FRUITS 29K",
+  price:29000,
+  image:"images/blox29.jpg",
+  desc:"Gói tiêu chuẩn. Nội dung cụ thể được công khai trước khi mua."
+ },
+ {
+  id:3,
+  name:"TÚI MÙ BLOX FRUITS 50K",
+  price:50000,
+  image:"images/blox50.jpg",
+  desc:"Gói nâng cao. Nội dung cụ thể được công khai trước khi mua."
+ },
+ {
+  id:4,
+  name:"TÚI MÙ BLOX FRUITS 99K",
+  price:99000,
+  image:"images/blox99.jpg",
+  desc:"Gói cao cấp. Nội dung cụ thể được công khai trước khi mua."
+ }
 ];
+
 let cart=[];
-const money=n=>n.toLocaleString("vi-VN")+"đ";
+
+function money(n){
+ return n.toLocaleString("vi-VN")+"đ";
+}
+
 function render(){
-let q=document.getElementById("search").value.toLowerCase();
-document.getElementById("products").innerHTML=data.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
-<div class="card">
-<div class="emoji">${p.emoji}</div>
-<h3>${p.name}</h3><p>${p.desc}</p>
-<div class="price">${money(p.price)}</div>
-<button onclick="add(${p.id})">Thêm vào giỏ</button>
-</div>`).join("");
+ let q=document.getElementById("search").value.toLowerCase();
+
+ let result=data.filter(p=>p.name.toLowerCase().includes(q));
+
+ document.getElementById("product-list").innerHTML=
+ result.map(p=>`
+ <div class="card">
+  <img class="product-image"
+   src="${p.image}"
+   alt="${p.name}"
+   onerror="this.style.display='none'">
+  <div class="cardbody">
+   <h3>${p.name}</h3>
+   <div class="desc">${p.desc}</div>
+   <div class="price">${money(p.price)}</div>
+   <button class="buy" onclick="add(${p.id})">
+    THÊM VÀO GIỎ
+   </button>
+  </div>
+ </div>
+ `).join("");
 }
-function add(id){cart.push(data.find(p=>p.id===id));update()}
-function removeItem(i){cart.splice(i,1);update()}
+
+function add(id){
+ let p=data.find(x=>x.id===id);
+ cart.push(p);
+ update();
+ alert("Đã thêm sản phẩm vào giỏ hàng!");
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ update();
+}
+
 function update(){
-document.getElementById("count").textContent=cart.length;
-document.getElementById("items").innerHTML=cart.map((p,i)=>`
-<p>${p.name} - ${money(p.price)}
-<button onclick="removeItem(${i})">X</button></p>`).join("")||"Giỏ hàng trống";
-document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price,0));
+ let html=cart.map((p,i)=>`
+ <div class="cart-row">
+  <span>${p.name}<br>${money(p.price)}</span>
+  <button class="remove" onclick="removeItem(${i})">Xóa</button>
+ </div>
+ `).join("");
+
+ document.getElementById("cart-items").innerHTML=
+ html||"Giỏ hàng đang trống.";
+
+ let total=cart.reduce((s,p)=>s+p.price,0);
+ document.getElementById("total").textContent=money(total);
 }
-function toggle(){
-let p=document.getElementById("panel");
-p.style.display=p.style.display==="block"?"none":"block";
+
+function toggleCart(){
+ let box=document.getElementById("cart");
+ box.style.display=box.style.display==="block"?"none":"block";
 }
+
 function order(){
-if(!cart.length){alert("Giỏ hàng trống!");return}
-alert("Đây là đơn hàng mẫu. Vui lòng liên hệ shop để xác nhận đơn.");
+ if(cart.length===0){
+  alert("Giỏ hàng đang trống!");
+  return;
+ }
+ alert("Đây là chức năng đặt hàng mẫu. Vui lòng liên hệ shop để xác nhận đơn hàng.");
 }
-render();update();
+
+render();
+update();
 </script>
+
 </body>
 </html>
