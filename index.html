@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dịch Vụ Roblox</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090817;color:white;font-family:Arial}
+header{padding:20px;background:#15112b;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;color:#b99aff;font-size:20px}
+nav a{color:white;text-decoration:none;margin:5px}
+.hero{text-align:center;padding:75px 15px;background:linear-gradient(140deg,#462080,#15112b)}
+h1{font-size:38px}
+.hero p{color:#d5c6ff;line-height:1.7}
+button{background:#8755ed;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:bold}
+section{padding:35px 18px}
+h2{text-align:center;color:#c5a7ff}
+.search{width:100%;padding:14px;background:#17142c;color:white;border:1px solid #7551ae;border-radius:9px;margin:15px 0}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#19152f;border:1px solid #49336c;border-radius:13px;padding:14px}
+.emoji{font-size:38px}
+.card p{color:#bbb;font-size:13px}
+.price{color:#c4a3ff;font-weight:bold;margin:12px 0}
+.cart{position:fixed;bottom:15px;right:15px;z-index:5}
+#panel{display:none;position:fixed;z-index:6;bottom:75px;right:12px;left:12px;background:#211a3b;padding:20px;border-radius:15px;border:1px solid #a78bfa}
+footer{text-align:center;background:#15112b;padding:30px;color:#bbb}
+@media(max-width:350px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎮 DỊCH VỤ ROBLOX</div>
+<div>PREMIUM STORE</div>
+</header>
+
+<div class="hero">
+<h1>ROBLOX PREMIUM</h1>
+<p>Khám phá thế giới sáng tạo Roblox.<br>
+Dịch vụ thiết kế và phát triển game chuyên nghiệp.</p>
+<a href="#shop"><button>KHÁM PHÁ NGAY</button></a>
+</div>
+
+<section id="shop">
+<h2>✦ CỬA HÀNG DỊCH VỤ ✦</h2>
+<input class="search" id="search" placeholder="🔎 Tìm dịch vụ..." oninput="render()">
+<div class="products" id="products"></div>
+</section>
+
+<div id="panel">
+<h3>🛒 Giỏ hàng</h3>
+<div id="items"></div>
+<p>Tổng tiền: <b id="total">0đ</b></p>
+<button onclick="order()">Đặt hàng</button>
+<button onclick="toggle()">Đóng</button>
+</div>
+
+<button class="cart" onclick="toggle()">🛒 Giỏ hàng (<span id="count">0</span>)</button>
+
+<footer>
+<h3>DỊCH VỤ ROBLOX</h3>
+<p>Cảm ơn bạn đã ghé thăm cửa hàng!</p>
+<p>Liên hệ: [Thêm thông tin liên hệ]</p>
+<small>© 2026 Dịch Vụ Roblox</small>
+</footer>
+
+<script>
+const data=[
+{id:1,name:"Thiết kế Avatar",price:30000,emoji:"👤",desc:"Thiết kế avatar theo yêu cầu."},
+{id:2,name:"Thiết kế Thumbnail",price:50000,emoji:"🎨",desc:"Ảnh bìa game độc đáo."},
+{id:3,name:"Thiết kế Map",price:100000,emoji:"🏗️",desc:"Xây dựng bản đồ Roblox."},
+{id:4,name:"Lập trình Game",price:80000,emoji:"💻",desc:"Hỗ trợ Roblox Studio."},
+{id:5,name:"Thiết kế Logo",price:40000,emoji:"✨",desc:"Logo game chuyên nghiệp."},
+{id:6,name:"Tư vấn Game",price:20000,emoji:"🎮",desc:"Tư vấn phát triển game."}
+];
+let cart=[];
+const money=n=>n.toLocaleString("vi-VN")+"đ";
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("products").innerHTML=data.filter(p=>p.name.toLowerCase().includes(q)).map(p=>`
+<div class="card">
+<div class="emoji">${p.emoji}</div>
+<h3>${p.name}</h3><p>${p.desc}</p>
+<div class="price">${money(p.price)}</div>
+<button onclick="add(${p.id})">Thêm vào giỏ</button>
+</div>`).join("");
+}
+function add(id){cart.push(data.find(p=>p.id===id));update()}
+function removeItem(i){cart.splice(i,1);update()}
+function update(){
+document.getElementById("count").textContent=cart.length;
+document.getElementById("items").innerHTML=cart.map((p,i)=>`
+<p>${p.name} - ${money(p.price)}
+<button onclick="removeItem(${i})">X</button></p>`).join("")||"Giỏ hàng trống";
+document.getElementById("total").textContent=money(cart.reduce((s,p)=>s+p.price,0));
+}
+function toggle(){
+let p=document.getElementById("panel");
+p.style.display=p.style.display==="block"?"none":"block";
+}
+function order(){
+if(!cart.length){alert("Giỏ hàng trống!");return}
+alert("Đây là đơn hàng mẫu. Vui lòng liên hệ shop để xác nhận đơn.");
+}
+render();update();
+</script>
+</body>
+</html>
