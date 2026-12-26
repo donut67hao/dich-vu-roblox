@@ -1,382 +1,307 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#16a34a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dịch Vụ Roblox</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#f1f7f4;color:#263445;
- font-family:Arial,sans-serif;padding-bottom:85px
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-a{text-decoration:none;color:inherit}
-.top{
- background:#16a34a;color:white;text-align:center;
- padding:11px;font-size:13px;font-weight:bold
-}
-header{
- position:sticky;top:0;z-index:10;background:white;
- display:flex;align-items:center;justify-content:space-between;
- padding:16px 14px;box-shadow:0 2px 10px #00000008
-}
-.logo{font-size:19px;font-weight:900;color:#159b4b}
-.menu{font-size:23px;border:0;background:none}
-.hero{
- margin:18px 14px;padding:35px 18px;border-radius:24px;
- color:white;text-align:center;
- background:linear-gradient(130deg,#064e35,#16a34a,#36ce76)
-}
-.hero .symbol{font-size:55px}
-.hero h1{font-size:27px;margin:12px 0}
-.hero p{line-height:1.6;font-size:14px}
-.btn{
- display:inline-block;background:white;color:#159b4a;
- padding:13px 22px;border:0;border-radius:25px;
- font-weight:bold;margin-top:10px
-}
-.section{margin:28px 14px}
-.heading{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:17px
-}
-.heading h2{font-size:18px;color:#42536a}
-.heading span{font-size:13px;color:#16a34a}
-.search{
- width:100%;padding:15px;border-radius:25px;
- border:1px solid #dce9e0;background:white;
- font-size:15px;margin-bottom:18px
-}
-.products{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:13px
-}
-.card{
- background:white;border-radius:19px;overflow:hidden;
- border:1px solid #e1e9e5;
- box-shadow:0 3px 12px #00000006
-}
-.product-image{
- width:100%;height:145px;object-fit:cover;
- display:block;background:linear-gradient(135deg,#063b67,#9a36c7)
-}
-.cardbody{padding:12px}
-.card h3{font-size:14px;line-height:1.4;margin:3px 0 8px}
-.desc{font-size:12px;color:#778494;line-height:1.5;min-height:36px}
-.price{color:#16a34a;font-size:19px;font-weight:900;margin:12px 0}
-.buy{
- width:100%;padding:11px;border:0;border-radius:22px;
- background:#16a34a;color:white;font-weight:bold;
- font-size:12px
-}
-.promo{
- border-radius:21px;padding:22px;color:white;
- background:linear-gradient(110deg,#ed263b,#ff7900)
-}
-.promo h2{font-size:23px}
-.features{
- background:white;border-radius:18px;padding:18px;
- line-height:2.2;font-size:14px
-}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;
- background:white;display:flex;justify-content:space-around;
- padding:10px 4px;box-shadow:0 -3px 15px #0001;z-index:15
-}
-.bottom a{text-align:center;color:#718096;font-size:12px}
-.bottom b{display:block;font-size:23px;margin-bottom:4px}
-.bottom .active{color:#16a34a}
-#cart{
- display:none;position:fixed;z-index:30;
- bottom:75px;left:12px;right:12px;
- background:white;padding:20px;border-radius:20px;
- box-shadow:0 0 0 100vmax #0007;
- max-height:75vh;overflow:auto
-}
-.cart-row{
- display:flex;justify-content:space-between;
- align-items:center;padding:10px 0;border-bottom:1px solid #eee;
- font-size:13px
-}
-.remove{color:#e33;border:0;background:none}
-.close{padding:10px;border:0;border-radius:12px}
-footer{
- background:white;text-align:center;padding:28px 15px;
- color:#788494;font-size:13px
-}
-@media(min-width:650px){
- .products{grid-template-columns:repeat(4,1fr)}
- .hero{padding:60px}
- main{max-width:1000px;margin:auto}
-}
+
 body {
-  background: linear-gradient(
-    135deg,
-    #080d24,
-    #17133b,
-    #092b45,
-    #10152e
-  ) !important;
-  color: white !important;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #080d20, #17113b, #091b35);
+  color: white;
 }
 
-section, .products, .card {
-  background: rgba(255,255,255,0.08) !important;
-  border: 1px solid rgba(120,150,255,0.2);
-  border-radius: 18px;
+header {
+  background: #10132c;
+  padding: 22px 15px;
+  text-align: center;
+  border-bottom: 2px solid #7657ff;
 }
 
-h1, h2, h3 {
-  color: #75d9ff;
+header h1 {
+  color: #a995ff;
+  font-size: 27px;
 }
 
-button {
-  box-shadow: 0 0 12px rgba(90,100,255,0.3);
+header p {
+  color: #c7c7df;
+  margin-top: 8px;
+}
+
+nav {
+  background: #171936;
+  padding: 13px;
+  text-align: center;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+.banner {
+  text-align: center;
+  padding: 35px 15px;
+  background: linear-gradient(120deg, #30206d, #102e59);
+}
+
+.banner h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.banner p {
+  color: #ddd;
+}
+
+.search {
+  display: block;
+  width: 90%;
+  max-width: 450px;
+  margin: 22px auto;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #7563ff;
+  background: #171936;
+  color: white;
+  font-size: 15px;
+}
+
+.section {
+  padding: 25px 15px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #7657ff;
+  padding-bottom: 12px;
+}
+
+.heading h2 {
+  color: #b9aaff;
+  font-size: 21px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: #171936;
+  border: 1px solid #403b79;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px #0005;
+}
+
+.card img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+}
+
+.cardbody {
+  padding: 13px;
+}
+
+.cardbody h3 {
+  font-size: 16px;
+  margin-bottom: 9px;
+}
+
+.price {
+  color: #a995ff;
+  font-size: 19px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.desc {
+  color: #c5c5d8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.buy {
+  display: block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(90deg, #704cff, #347bff);
+  color: white;
+  padding: 11px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.buy:hover {
+  opacity: 0.85;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 30px;
+  background: #10132c;
+  color: #bbb;
+  line-height: 1.8;
+}
+
+footer a {
+  color: #a995ff;
+  text-decoration: none;
+}
+
+@media (max-width: 400px) {
+  .heading h2 {
+    font-size: 18px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="top">
-✨ DỊCH VỤ ROBLOX - BLOX FRUITS STORE ✨
-</div>
-
 <header>
- <div class="logo">🎮 DỊCH VỤ ROBLOX</div>
- <button class="menu" onclick="toggleCart()">🛒</button>
+  <h1>🎮 DỊCH VỤ ROBLOX</h1>
+  <p>Shop Blox Fruits - Uy tín và tận tâm</p>
 </header>
 
-<main id="home">
+<nav>
+  <a href="#home">Trang chủ</a>
+  <a href="#tuimu">Túi mù</a>
+  <a href="#cay-thue">Cày thuê</a>
+</nav>
 
-<section class="hero">
- <div class="symbol">🏴‍☠️🍎</div>
- <h1>BLOX FRUITS SHOP</h1>
- <p>
- Khám phá các gói sản phẩm Blox Fruits.
- <br>Thiết kế đẹp - Giá rõ ràng - Hỗ trợ tận tình.
- </p>
- <a href="#products"><button class="btn">KHÁM PHÁ NGAY →</button></a>
+<section class="banner" id="home">
+  <h2>🔥 CHÀO MỪNG ĐẾN SHOP 🔥</h2>
+  <p>Khám phá các gói dịch vụ Blox Fruits</p>
 </section>
 
-<section class="section">
- <div class="heading">
-  <h2>🏆 SẢN PHẨM NỔI BẬT</h2>
-  <span>Blox Fruits</span>
- </div>
- <div class="promo">
-  <div style="font-size:35px">⚡</div>
-  <h2>FLASH SALE</h2>
-  <p>Khám phá 4 gói túi mù Blox Fruits.</p>
-  <a href="#products"><button class="btn">XEM NGAY →</button></a>
- </div>
+<input
+  class="search"
+  id="search"
+  type="text"
+  placeholder="🔎 Tìm kiếm sản phẩm..."
+  oninput="searchProducts()"
+>
+
+<section class="section" id="tuimu">
+  <div class="heading">
+    <h2>🎁 TÚI MÙ BLOX FRUITS</h2>
+    <span>4 gói</span>
+  </div>
+
+  <div class="products" id="productList">
+
+    <div class="card">
+      <img src="images/blox19.jpg" alt="Túi mù 19K">
+      <div class="cardbody">
+        <h3>TÚI MÙ 19K</h3>
+        <div class="price">19.000đ</div>
+        <div class="desc">Gói túi mù Blox Fruits.</div>
+        <a class="buy" href="https://discord.com/users/1257238595794899021" target="_blank">LIÊN HỆ MUA</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/blox29.jpg" alt="Túi mù 29K">
+      <div class="cardbody">
+        <h3>TÚI MÙ 29K</h3>
+        <div class="price">29.000đ</div>
+        <div class="desc">Gói túi mù Blox Fruits.</div>
+        <a class="buy" href="https://discord.com/users/1257238595794899021" target="_blank">LIÊN HỆ MUA</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/blox50.jpg" alt="Túi mù 50K">
+      <div class="cardbody">
+        <h3>TÚI MÙ 50K</h3>
+        <div class="price">50.000đ</div>
+        <div class="desc">Gói túi mù Blox Fruits.</div>
+        <a class="buy" href="https://discord.com/users/1257238595794899021" target="_blank">LIÊN HỆ MUA</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="images/blox99.jpg" alt="Túi mù 99K">
+      <div class="cardbody">
+        <h3>TÚI MÙ 99K</h3>
+        <div class="price">99.000đ</div>
+        <div class="desc">Gói túi mù Blox Fruits.</div>
+        <a class="buy" href="https://discord.com/users/1257238595794899021" target="_blank">LIÊN HỆ MUA</a>
+      </div>
+    </div>
+
+  </div>
 </section>
 
-<section class="section" id="products">
- <div class="heading">
-  <h2>🍎 DANH MỤC TÚI MÙ</h2>
-  <span>4 sản phẩm →</span>
- </div>
+<section class="section" id="cay-thue">
+  <div class="heading">
+    <h2>⚔️ DỊCH VỤ CÀY THUÊ</h2>
+    <span>Liên hệ</span>
+  </div>
 
- <input class="search" id="search"
- placeholder="🔎 Tìm túi mù..."
- oninput="render()">
-
- <div class="products" id="product-list"></div>
+  <div class="products">
+    <div class="card">
+      <img src="images/blox19.jpg" alt="Dịch vụ cày thuê Blox Fruits">
+      <div class="cardbody">
+        <h3>DỊCH VỤ CÀY THUÊ</h3>
+        <div class="desc">
+          Hỗ trợ cày thuê Blox Fruits theo yêu cầu.
+          Liên hệ để biết thêm thông tin.
+        </div>
+        <a
+          class="buy"
+          href="https://discord.com/users/1257238595794899021"
+          target="_blank"
+        >LIÊN HỆ NGAY</a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section">
- <div class="heading">
-  <h2>💎 TẠI SAO CHỌN SHOP?</h2>
- </div>
- <div class="features">
-  ✅ Giá sản phẩm công khai<br>
-  ✅ Thông tin gói rõ ràng<br>
-  ✅ Hỗ trợ khách hàng<br>
-  ✅ Giao diện mua hàng dễ sử dụng<br>
-  ✅ Bảo vệ thông tin khách hàng
- </div>
-</section>
-
-</main>
-
-<div id="cart">
- <h3>🛒 GIỎ HÀNG</h3>
- <div id="cart-items"></div>
- <hr>
- <p>Tổng tiền: <b id="total">0đ</b></p>
- <button class="buy" onclick="order()">GỬI YÊU CẦU ĐẶT HÀNG</button>
- <button class="close" onclick="toggleCart()">Đóng</button>
-</div>
-
-<div class="bottom">
- <a class="active" href="#home"><b>⌂</b>Trang chủ</a>
- <a href="#products"><b>⌕</b>Tìm kiếm</a>
- <a href="#" onclick="toggleCart();return false"><b>🛒</b>Giỏ hàng</a>
- <a href="#contact"><b>♙</b>Liên hệ</a>
-</div>
-
-<footer id="contact">
- <h3 style="color:#16a34a">DỊCH VỤ ROBLOX</h3>
- <p>Shop Blox Fruits - Đồng hành cùng bạn.</p>
- <p>Liên hệ: [<div style="background:#5865F2;color:white;
-padding:20px;border-radius:18px;text-align:center">
-
-<h3>💬 LIÊN HỆ DISCORD</h3>
-<p>Shop: real_huygamer</p>
-
-<button onclick="copyDiscord()">
-📋 Sao chép tên Discord
-</button>
-
-<a href="https://discord.com/users/1257238595794899021"
-target="_blank"
-style="display:block;color:white;margin-top:15px">
-💬 XEM HỒ SƠ DISCORD
-</a>
-
-</div>
-
-<script>
-function copyDiscord(){
- navigator.clipboard.writeText("real_huygamer")
- .then(()=>alert("Đã sao chép Discord!"));
-}
-</script>]</p>
- <p>© 2026 Dịch Vụ Roblox</p>
+<footer>
+  <h3>🎮 DỊCH VỤ ROBLOX</h3>
+  <p>Liên hệ Discord:</p>
+  <a href="https://discord.com/users/1257238595794899021" target="_blank">
+    @real_huygamer
+  </a>
+  <p>© 2026 Dịch Vụ Roblox</p>
 </footer>
 
 <script>
-const data=[
- {
-  id:1,
-  name:"TÚI MÙ BLOX FRUITS 19K",
-  price:19000,
-  image:"images/blox19.jpg",
-  desc:"Gói cơ bản. Nội dung cụ thể được công khai trước khi mua."
- },
- {
-  id:2,
-  name:"TÚI MÙ BLOX FRUITS 29K",
-  price:29000,
-  image:"images/blox29.jpg",
-  desc:"Gói tiêu chuẩn. Nội dung cụ thể được công khai trước khi mua."
- },
- {
-  id:3,
-  name:"TÚI MÙ BLOX FRUITS 50K",
-  price:50000,
-  image:"images/blox50.jpg",
-  desc:"Gói nâng cao. Nội dung cụ thể được công khai trước khi mua."
- },
- {
-  id:4,
-  name:"TÚI MÙ BLOX FRUITS 99K",
-  price:99000,
-  image:"images/blox99.jpg",
-  desc:"Gói cao cấp. Nội dung cụ thể được công khai trước khi mua."
- }
-];
+function searchProducts() {
+  const keyword = document.getElementById("search").value.toLowerCase();
+  const cards = document.querySelectorAll("#productList .card");
 
-let cart=[];
-
-function money(n){
- return n.toLocaleString("vi-VN")+"đ";
+  cards.forEach(card => {
+    const name = card.innerText.toLowerCase();
+    card.style.display = name.includes(keyword) ? "block" : "none";
+  });
 }
-
-function render(){
- let q=document.getElementById("search").value.toLowerCase();
-
- let result=data.filter(p=>p.name.toLowerCase().includes(q));
-
- document.getElementById("product-list").innerHTML=
- result.map(p=>`
- <div class="card">
-  <img class="product-image"
-   src="${p.image}"
-   alt="${p.name}"
-   onerror="this.style.display='none'">
-  <div class="cardbody">
-   <h3>${p.name}</h3>
-   <div class="desc">${p.desc}</div>
-   <div class="price">${money(p.price)}</div>
-   <button class="buy" onclick="add(${p.id})">
-    THÊM VÀO GIỎ
-   </button>
-  </div>
- </div>
- `).join("");
-}
-
-function add(id){
- let p=data.find(x=>x.id===id);
- cart.push(p);
- update();
- alert("Đã thêm sản phẩm vào giỏ hàng!");
-}
-
-function removeItem(i){
- cart.splice(i,1);
- update();
-}
-
-function update(){
- let html=cart.map((p,i)=>`
- <div class="cart-row">
-  <span>${p.name}<br>${money(p.price)}</span>
-  <button class="remove" onclick="removeItem(${i})">Xóa</button>
- </div>
- `).join("");
-
- document.getElementById("cart-items").innerHTML=
- html||"Giỏ hàng đang trống.";
-
- let total=cart.reduce((s,p)=>s+p.price,0);
- document.getElementById("total").textContent=money(total);
-}
-
-function toggleCart(){
- let box=document.getElementById("cart");
- box.style.display=box.style.display==="block"?"none":"block";
-}
-
-function order(){
- if(cart.length===0){
-  alert("Giỏ hàng đang trống!");
-  return;
- }
- alert("Đây là chức năng đặt hàng mẫu. Vui lòng liên hệ shop để xác nhận đơn hàng.");
-}
-
-render();
-update();
 </script>
 
-<div style="background:#5865F2;color:white;
-padding:20px;border-radius:18px;text-align:center">
-
-<h3>💬 LIÊN HỆ DISCORD</h3>
-<p>Shop: real_huygamer</p>
-
-<button onclick="copyDiscord()">
-📋 Sao chép tên Discord
-</button>
-
-<a href="https://discord.com/users/1257238595794899021"
-target="_blank"
-style="display:block;color:white;margin-top:15px">
-💬 XEM HỒ SƠ DISCORD
-</a>
-
-</div>
-
-<script>
-function copyDiscord(){
- navigator.clipboard.writeText("real_huygamer")
- .then(()=>alert("Đã sao chép Discord!"));
-}
-</script></body>
+</body>
 </html>
